@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>TIOVAUU Flowers | Painel ADM</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">✿</div>
+      <div class="eyebrow">Área reservada</div>
+      <h1>Administrador</h1>
+      <p class="muted">Entra para gerir os produtos, preços, contactos e encomendas da TIOVAUU Flowers.</p>
+      <form id="login-form">
+        <label class="field">Utilizador<input id="login-user" value="admin" autocomplete="username" required></label>
+        <label class="field">Senha<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit" id="login-button">Entrar no painel</button>
+        <p id="login-error" class="status-msg error" role="alert"></p>
+      </form>
+      <p class="small muted">O acesso é privado. Não partilhes a senha com os clientes.</p>
+      <a class="small" href="/">← Voltar ao site dos clientes</a>
+    </div>
+  </section>
+
+  <div id="admin-app" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand"><span class="brand-mark">✿</span><span><span class="brand-name">TIOVAUU Flowers</span><br><span class="brand-tag">Painel administrativo</span></span></div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu administrativo">
+        <button class="side-link active" data-tab="dashboard"><span>▦</span>Visão geral</button>
+        <button class="side-link" data-tab="orders"><span>🛒</span>Encomendas</button>
+        <button class="side-link" data-tab="products"><span>✿</span>Buquês</button>
+        <button class="side-link" data-tab="store"><span>⚙</span>Dados da loja</button>
+        <button class="side-link" data-tab="categories"><span>▤</span>Tipos de buquê</button>
+        <button class="side-link" data-tab="delivery"><span>⌖</span>Zonas de entrega</button>
+        <button class="side-link" data-tab="reports"><span>▥</span>Relatórios</button>
+      </nav>
+      <div class="sidebar-bottom"><button id="logout-button" class="side-link"><span>↪</span>Sair do painel</button></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar"><div><strong id="admin-store-name">TIOVAUU Flowers</strong><div class="small muted">Gestão da loja</div></div><div class="row"><a class="btn btn-sm" href="/" target="_blank" rel="noopener">Ver site público ↗</a><span class="badge">Administrador</span></div></header>
+      <div class="admin-content">
+        <div id="global-status" class="status-msg" role="status" aria-live="polite"></div>
+        <section id="tab-dashboard" class="tab-view"></section>
+        <section id="tab-orders" class="tab-view hidden"></section>
+        <section id="tab-products" class="tab-view hidden"></section>
+        <section id="tab-store" class="tab-view hidden"></section>
+        <section id="tab-categories" class="tab-view hidden"></section>
+        <section id="tab-delivery" class="tab-view hidden"></section>
+        <section id="tab-reports" class="tab-view hidden"></section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

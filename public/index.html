@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="TIOVAUU Flowers — escolha o seu buquê e faça a sua encomenda.">
+  <title>TIOVAUU Flowers | Catálogo</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/client.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TIOVAUU Flowers — início">
+        <img id="brand-logo" class="brand-logo hidden" alt="Logotipo da loja">
+        <span id="brand-mark" class="brand-mark">✿</span>
+        <span><span id="brand-name" class="brand-name">TIOVAUU Flowers</span><br><span class="brand-tag">Flores que falam por si...</span></span>
+      </a>
+      <nav class="header-actions" aria-label="Navegação principal">
+        <a class="nav-link" href="#catalogo">Buquês</a>
+        <a class="nav-link" href="#contactos">Contactos</a>
+        <a class="btn btn-primary" href="#catalogo">Ver catálogo <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Um presente com significado</div>
+          <h1>Surpreenda com um buquê <span>especial!</span></h1>
+          <p id="store-phrase">Flores que falam por si. Há um buquê para cada momento da sua vida.</p>
+          <a class="btn btn-primary" href="#catalogo">Escolher um buquê <span aria-hidden="true">→</span></a>
+        </div>
+        <img class="hero-art" src="/assets/bouquet-placeholder.svg" alt="Ilustração de um buquê de flores">
+      </div>
+    </section>
+
+    <section class="section container" id="catalogo">
+      <div class="section-heading">
+        <div><div class="eyebrow">Catálogo online</div><h2>Encontre o buquê ideal</h2><p class="muted">Escolha o tipo, compare os preços e envie a sua encomenda.</p></div>
+        <p class="muted small" id="product-count" aria-live="polite"></p>
+      </div>
+      <div id="category-chips" class="chips" aria-label="Filtrar por tipo de buquê"></div>
+      <div class="filter-bar">
+        <label class="field" style="min-width:min(100%,210px)"><span>Preço máximo (perto)</span>
+          <select id="max-price"><option value="0">Qualquer preço</option><option value="10000">Até 10.000 Kz</option><option value="20000">Até 20.000 Kz</option><option value="35000">Até 35.000 Kz</option><option value="50000">Até 50.000 Kz</option></select>
+        </label>
+        <label class="field" style="min-width:min(100%,240px)"><span>Pesquisar</span><input id="search-product" type="search" placeholder="Ex.: rosas, chocolate..."></label>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state hidden">Não encontrámos buquês com esses filtros. Experimenta outra categoria ou preço.</div>
+      <div class="notice small">Os preços apresentados podem variar conforme a zona de entrega. Confirma o município no formulário da encomenda.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contactos">
+    <div class="container footer-inner">
+      <div><div id="footer-store" class="footer-title">TIOVAUU Flowers</div><p class="small">O seu amor, sempre em flores. ❤️</p></div>
+      <div class="small" id="footer-contacts">Contactos da loja serão apresentados aqui.</div>
+      <div class="small">© <span id="year"></span> TIOVAUU Flowers</div>
+    </div>
+  </footer>
+
+  <div id="order-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Nova encomenda</div><h2 id="order-title">Encomendar buquê</h2><p id="order-price" class="muted small"></p></div><button class="close-btn" id="close-order" aria-label="Fechar">×</button></div>
+      <form id="order-form">
+        <input type="hidden" id="order-product-id">
+        <div class="form-grid">
+          <label class="field">O seu nome *<input id="customer-name" required maxlength="100" autocomplete="name"></label>
+          <label class="field">Número de telefone *<input id="customer-phone" required type="tel" inputmode="tel" placeholder="+244 9XX XXX XXX" autocomplete="tel"></label>
+          <label class="field">Província *<select id="customer-province" required><option value="">Selecione a província</option></select></label>
+          <label class="field">Município *<select id="customer-municipality" required disabled><option value="">Escolha primeiro a província</option></select></label>
+          <label class="field full hidden" id="other-municipality-wrap">Escreva o município *<input id="other-municipality" maxlength="100"></label>
+          <label class="field full">Bairro ou ponto de referência *<input id="customer-neighborhood" required maxlength="160"></label>
+          <label class="field">Data de entrega *<input id="delivery-date" type="date" required></label>
+          <label class="field">Hora de entrega *<input id="delivery-time" type="time" required></label>
+          <label class="field full hidden" id="object-wrap">Que objeto deseja incluir?<input id="order-object" maxlength="160" placeholder="Ex.: urso, caneca, brinquedo..."></label>
+          <label class="field full">Dedicatória (opcional)<textarea id="order-message" maxlength="500" placeholder="Escreva uma mensagem especial..."></textarea></label>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary" id="submit-order">Enviar encomenda</button><button type="button" class="btn" id="cancel-order">Cancelar</button></div>
+        <p id="order-status" class="status-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

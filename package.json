@@ -1,0 +1,12 @@
+{
+  "name": "tiovauu-flowers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo público e painel administrativo local para TIOVAUU Flowers",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
